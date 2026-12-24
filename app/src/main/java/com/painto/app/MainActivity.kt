@@ -146,9 +146,14 @@ private fun PaintoApp() {
                                     color = if (selectedColor == color) Color(0xFF1976D2) else Color.LightGray,
                                     shape = CircleShape
                                 )
-                                .pointerInput(color) { androidx.compose.foundation.gestures.detectTapGestures {
-                                    selectedColor = color
-                                    tool = PaintTool.PENCIL
+                                .pointerInput(color) {
+    detectTapGestures(
+        onTap = {
+            selectedColor = color
+            tool = PaintTool.PENCIL
+        }
+    )
+}
                                 } }
                         )
                     }
