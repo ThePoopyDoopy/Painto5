@@ -100,13 +100,12 @@ private fun PaintoEditor(activity: ComponentActivity) {
                     nativeCanvas.drawBitmap(source, null, Rect(0, 0, width, height), p)
                 }
                 actions.forEach { a ->
-                    val p = NativePaint(NativePaint.ANTI_ALIAS_FLAG).apply {
-                        color = a.color.toArgb()
-                        strokeWidth = a.width
-                        style = NativePaint.Style.STROKE
-                        strokeCap = NativePaint.Cap.ROUND
-                        strokeJoin = NativePaint.Join.ROUND
-                    }
+                    val p = NativePaint(NativePaint.ANTI_ALIAS_FLAG)
+                    p.color = a.color.toArgb()
+                    p.strokeWidth = a.width
+                    p.style = NativePaint.Style.STROKE
+                    p.strokeCap = NativePaint.Cap.ROUND
+                    p.strokeJoin = NativePaint.Join.ROUND
                     if (a.points.isNotEmpty()) {
                         val first = a.points.first()
                         when (a.tool) {
